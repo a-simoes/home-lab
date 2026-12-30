@@ -5,6 +5,7 @@ An automatic coop door and watering system that runs itself.
 - [Materials](materials.md) with what each part cost and where it came from
 - [Wiring](wiring.md) for the overview and the terminal level detail
 - [Build](build.md) with photos of the assembly
+- [Software](software/README.md) for the device configuration and scripts
 
 ## Goal
 
@@ -16,7 +17,8 @@ the internet, or on remembering anything.
 
 - **Autonomous.** Correct behaviour is the default, not the result of intervention.
 - **Offline first.** Wi-Fi is an accessory. Losing it changes nothing essential.
-- **Fail safe.** Every failure mode resolves toward shut, dry and harmless.
+- **Fail safe.** Every failure mode resolves toward live birds. Without a clock the door
+  opens. Without power the water shuts.
 - **Self-recovering.** A power cut is a normal event, not an incident. Power returns and
   the system carries on by itself.
 

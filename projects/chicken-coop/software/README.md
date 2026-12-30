@@ -1,12 +1,14 @@
 # Software
 
 The control side of the coop runs on a **Shelly Plus Uni**, model `SNSN-0043X`, a Gen2
-device on firmware 2.0.0. Everything on this page is the Gen2 RPC API, so it applies to
+device on firmware 2.2.2. Everything on this page is the Gen2 RPC API, so it applies to
 this model and to other Gen2 Shelly devices, but not to the older Shelly Uni, whose API
 and inputs are different.
 
 - [Configuration](configuration.md) for what is set on the device and why
 - [scripts/](scripts/) for the mJS running on it
+- [device-config.json](device-config.json) for a copy of every setting and schedule, with
+  private values shown as `***`
 
 ## Reaching the device
 
@@ -41,8 +43,8 @@ From a terminal, piping through `python3 -m json.tool` makes the answer readable
 curl -s http://<device>/rpc/Shelly.GetConfig | python3 -m json.tool
 ```
 
-Anything that changes state is the same pattern. This opens the door, and `auto_off`
-closes the circuit again 35 seconds later:
+Anything that changes state is the same pattern. This opens the door and the water
+valve, and `auto_off` opens the circuit again 35 seconds later:
 
 ```bash
 curl -s http://<device>/rpc/Switch.Set?id=0\&on=true
@@ -54,5 +56,5 @@ For calls with nested arguments, post JSON instead:
 curl -s -X POST http://<device>/rpc -d '{"id":1,"method":"Schedule.Update","params":{"id":2,"enable":true}}'
 ```
 
-Authentication is currently off, so anything on the network can issue these, including the
+Authentication is off by choice, so anything on the network can issue these, including the
 ones that move the door.

@@ -1,0 +1,254 @@
+{
+  "Shelly.GetConfig": {
+    "ble": {
+      "rpc": {
+        "enable": false
+      }
+    },
+    "cloud": {
+      "enable": true,
+      "server": "***"
+    },
+    "input:0": {
+      "id": 0,
+      "name": null,
+      "type": "switch",
+      "enable": false,
+      "invert": false
+    },
+    "input:1": {
+      "id": 1,
+      "name": null,
+      "type": "switch",
+      "enable": false,
+      "invert": false
+    },
+    "input:2": {
+      "id": 2,
+      "name": null,
+      "type": "count",
+      "enable": false,
+      "count_rep_thr": 100,
+      "freq_window": 1,
+      "freq_rep_thr": 10,
+      "xcounts": {
+        "expr": null,
+        "unit": null
+      },
+      "xfreq": {
+        "expr": null,
+        "unit": null
+      }
+    },
+    "mqtt": {
+      "enable": false,
+      "server": null,
+      "client_id": "***",
+      "user": null,
+      "ssl_ca": null,
+      "topic_prefix": "***",
+      "rpc_ntf": true,
+      "status_ntf": false,
+      "use_client_cert": false,
+      "enable_rpc": true,
+      "enable_control": true
+    },
+    "script:1": {
+      "id": 1,
+      "name": "power_up_recovery",
+      "enable": true
+    },
+    "script:2": {
+      "id": 2,
+      "name": "WiFi_AP_Fallback",
+      "enable": true
+    },
+    "switch:0": {
+      "id": 0,
+      "name": "Abrir a porta",
+      "in_mode": "detached",
+      "in_locked": true,
+      "initial_state": "off",
+      "auto_on": false,
+      "auto_on_delay": 60,
+      "auto_off": true,
+      "auto_off_delay": 35,
+      "power_restore_delay_enable": false,
+      "power_restore_delay": 60,
+      "counts": {
+        "enable": true
+      }
+    },
+    "switch:1": {
+      "id": 1,
+      "name": "Fechar porta",
+      "in_mode": "detached",
+      "in_locked": false,
+      "initial_state": "off",
+      "auto_on": false,
+      "auto_on_delay": 60,
+      "auto_off": true,
+      "auto_off_delay": 35,
+      "power_restore_delay_enable": false,
+      "power_restore_delay": 60,
+      "counts": {
+        "enable": true
+      }
+    },
+    "sys": {
+      "device": {
+        "name": "Porta galinhas",
+        "mac": "***",
+        "fw_id": "20261222-111903/2.2.2-gf206e06",
+        "discoverable": true,
+        "eco_mode": false,
+        "enhanced_security": true
+      },
+      "location": {
+        "tz": "***",
+        "lat": "***",
+        "lon": "***"
+      },
+      "debug": {
+        "level": 2,
+        "file_level": null,
+        "mqtt": {
+          "enable": false
+        },
+        "websocket": {
+          "enable": true
+        },
+        "udp": {
+          "addr": null
+        }
+      },
+      "ui_data": {
+        "device_revision": "1-24",
+        "tf": 24
+      },
+      "rpc_udp": {
+        "dst_addr": null,
+        "listen_port": null
+      },
+      "sntp": {
+        "server": "time.cloudflare.com"
+      },
+      "cfg_rev": 92
+    },
+    "wifi": {
+      "ap": {
+        "ssid": "***",
+        "is_open": false,
+        "enable": false,
+        "range_extender": {
+          "enable": false
+        }
+      },
+      "sta": {
+        "ssid": "***",
+        "is_open": false,
+        "enable": true,
+        "ipv4mode": "dhcp",
+        "ip": null,
+        "netmask": null,
+        "gw": null,
+        "nameserver": null
+      },
+      "sta1": {
+        "ssid": "***",
+        "is_open": false,
+        "enable": true,
+        "ipv4mode": "dhcp",
+        "ip": null,
+        "netmask": null,
+        "gw": null,
+        "nameserver": null
+      },
+      "roam": {
+        "rssi_thr": -80,
+        "interval": 60
+      }
+    },
+    "ws": {
+      "enable": false,
+      "server": null,
+      "ssl_ca": "ca.pem"
+    }
+  },
+  "Schedule.List": {
+    "jobs": [
+      {
+        "id": 1,
+        "enable": true,
+        "timespec": "@sunrise * * 0,1,2,3,4,5,6",
+        "calls": [
+          {
+            "method": "switch.set",
+            "params": {
+              "id": 0,
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "enable": true,
+        "timespec": "@sunset+0h40m * * SUN,MON,TUE,WED,THU,FRI,SAT",
+        "calls": [
+          {
+            "method": "switch.set",
+            "params": {
+              "id": 1,
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "enable": true,
+        "timespec": "0 0 0 * * 0,1,2,3,4,5,6",
+        "calls": [
+          {
+            "method": "Shelly.Update",
+            "params": {
+              "stage": "stable"
+            },
+            "origin": "shelly_service"
+          }
+        ]
+      }
+    ]
+  },
+  "Webhook.List": {
+    "hooks": [
+      {
+        "id": 1,
+        "cid": 0,
+        "enable": true,
+        "event": "switch.on",
+        "name": "interlock",
+        "ssl_ca": "ca.pem",
+        "urls": [
+          "http://127.0.0.1/rpc/switch.set?a2=1&id=1&on=false"
+        ],
+        "condition": null,
+        "repeat_period": 0
+      },
+      {
+        "id": 2,
+        "cid": 1,
+        "enable": true,
+        "event": "switch.on",
+        "name": "interlock",
+        "ssl_ca": "ca.pem",
+        "urls": [
+          "http://127.0.0.1/rpc/switch.set?a2=1&id=0&on=false"
+        ],
+        "condition": null,
+        "repeat_period": 0
+      }
+    ]
+  }
+}

@@ -25,7 +25,7 @@
     survive      clock missing: disable schedules, open the door, once
 */
 
-let CHECK_INTERVAL_MS = 5 * 60 * 1000;
+let CHECK_INTERVAL_MS =  5* 60 * 1000;
 let CLOCK_VALID_AFTER = 1577836800; // 2020-01-01 UTC. Earlier means the clock was never set.
 let LOG_PREFIX = "[power-up-recovery] ";
 

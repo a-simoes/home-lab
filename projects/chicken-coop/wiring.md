@@ -10,7 +10,9 @@ flowchart LR
   SHELLY["Shelly Plus Uni"]
   CH1["Relay CH1<br/>NO to +12V<br/>NC to GND"]
   CH2["Relay CH2<br/>NO to +12V<br/>NC to GND"]
+  CH3["Relay CH3<br/>NO to +12V"]
   MOTOR["Linear actuator"]
+  VALVE["Water valve"]
 
   GRID -->|L, N| MCB
   GRID -->|PE| PSU
@@ -18,10 +20,14 @@ flowchart LR
   PSU -->|+12V, GND| SHELLY
   PSU -->|+12V, GND| CH1
   PSU -->|+12V, GND| CH2
+  PSU -->|+12V| CH3
+  PSU -->|GND| VALVE
   SHELLY -->|O1 to IN1| CH1
   SHELLY -->|O2 to IN2| CH2
+  SHELLY -->|O1 to IN3| CH3
   CH1 -->|COM| MOTOR
   CH2 -->|COM| MOTOR
+  CH3 -->|COM| VALVE
 ```
 
 ## Detailed wiring
@@ -53,17 +59,25 @@ flowchart LR
     DCN["DC-"]
     IN1["IN1"]
     IN2["IN2"]
+    IN3["IN3"]
     C1C["CH1 COM"]
     C1NO["CH1 NO"]
     C1NC["CH1 NC"]
     C2C["CH2 COM"]
     C2NO["CH2 NO"]
     C2NC["CH2 NC"]
+    C3C["CH3 COM"]
+    C3NO["CH3 NO"]
   end
 
   subgraph ACT["Linear actuator"]
     MA["wire A"]
     MB["wire B"]
+  end
+
+  subgraph WV["Water valve"]
+    VA["terminal 1"]
+    VB["terminal 2"]
   end
 
   SVP --> P12
@@ -76,6 +90,7 @@ flowchart LR
 
   P12 --> O1A
   O1B --> IN1
+  O1B --> IN3
   P12 --> O2A
   O2B --> IN2
 
@@ -85,12 +100,16 @@ flowchart LR
   GNDR --> C2NC
   C1C --> MA
   C2C --> MB
+
+  P12 --> C3NO
+  C3C --> VA
+  GNDR --> VB
 ```
 
 ## Unused terminals
 
 Nothing connects to the Shelly's `+5 VDC`, `GND`, `IN1`, `IN2`, `ANALOG IN`, `COUNT IN`,
-`DATA` or `SENSOR VCC`. Channels 3 and 4 of the relay board are spare.
+`DATA` or `SENSOR VCC`. Channel 4 of the relay board is spare.
 
 The two digital inputs staying free is what leaves room for door position sensing later.
 
@@ -101,13 +120,12 @@ The two relays reverse polarity across the motor.
 | CH1 | CH2 | Motor A | Motor B | Result |
 |----|----|---------|---------|--------|
 | off | off | GND | GND | stopped |
-| on | off | +12V | GND | travels one way |
-| off | on | GND | +12V | travels the other way |
+| on | off | +12V | GND | opens |
+| off | on | GND | +12V | closes |
 | on | on | +12V | +12V | stopped |
 
-No combination connects +12 V to GND, so no state shorts the supply. Which relay opens
-the door depends on how the motor leads land on the commons, so confirm it on the bench
-before fitting.
+No combination connects +12 V to GND, so no state shorts the supply. If the door moves the
+wrong way, swap the two motor leads.
 
 ## Limit switches
 

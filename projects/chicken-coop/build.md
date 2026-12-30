@@ -26,8 +26,7 @@ unit to mount instead of two.
 
 <img src="images/assembly-02-wired-assembly.jpg" width="450">
 
-Power supply joined to the relay board, with earth landed on the supply and nothing
-downstream of it.
+Power supply joined to the relay board.
 
 <img src="images/assembly-03-enclosure-dry-fit.jpg" width="450">
 
@@ -47,7 +46,7 @@ directions before anything was mounted.
 
 ## Door and rails
 
-Being made at a metal shop. Aluminium panel 45 cm high by 50 cm wide in 2.5 mm sheet, and
+Made at a metal shop. Aluminium panel 45 cm high by 50 cm wide in 2.5 mm sheet, and
 two Z profile rails 900 mm long.
 
-Nothing is fitted yet. Photos of fabrication, fitting and the install on the coop go here.
+Fitted on the coop and running. Photos to follow.
